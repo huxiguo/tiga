@@ -1,0 +1,33 @@
+{
+  "name": "tiga",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+    "description": "Monorepo project with Vue 3 frontend and NestJS backend",
+  "scripts": {
+    "dev": "pnpm --parallel dev",
+
+    "dev:web": "pnpm --filter @tiga/web dev",
+    "dev:service": "pnpm --filter @tiga/service dev",
+
+    "build": "pnpm build:dto && pnpm --parallel --filter \"./apps/*\" build",
+    "build:dto": "pnpm --filter @tiga/dto build",
+    
+    "build:web": "pnpm build:dto && pnpm --filter @tiga/web build",
+    "preview:web": "pnpm --filter @tiga/web preview",
+    "build:service": "pnpm build:dto && pnpm --filter @tiga/service build",
+
+    "fmt": "pnpm --parallel fmt",
+    "fmt:check": "pnpm --parallel fmt:check",
+    "lint": "pnpm --parallel lint",
+    "lint:fix": "pnpm --parallel lint:fix",
+
+    "clean": "pnpm -r --include-workspace-root exec rm -rf dist node_modules"  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0"
+}
